@@ -1,0 +1,165 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║                  🛡️  SHADOW GUARDIAN - QUICK START 🛡️                 ║
+║                                                                       ║
+║              AI That Detects Life-Threatening Silence                 ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  🚀 FASTEST WAY TO RUN (Choose One)                                   │
+└───────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  OPTION 1: Interactive Menu (Easiest)                           │
+  ├─────────────────────────────────────────────────────────────────┤
+  │  Windows:                                                        │
+  │    RUN.bat                                                       │
+  │                                                                  │
+  │  Linux/Mac:                                                      │
+  │    chmod +x RUN.sh                                               │
+  │    ./RUN.sh                                                      │
+  └─────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  OPTION 2: Automated Setup                                       │
+  ├─────────────────────────────────────────────────────────────────┤
+  │  Windows:                                                        │
+  │    quickstart.bat                                                │
+  │                                                                  │
+  │  Linux/Mac:                                                      │
+  │    chmod +x quickstart.sh                                        │
+  │    ./quickstart.sh                                               │
+  └─────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  OPTION 3: Docker (If you have Docker installed)                │
+  ├─────────────────────────────────────────────────────────────────┤
+  │    cd docker                                                     │
+  │    docker-compose up -d                                          │
+  │                                                                  │
+  │  Then run:                                                       │
+  │    docker-compose exec backend python train.py                   │
+  └─────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  📋 MANUAL SETUP (If automated fails)                                 │
+└───────────────────────────────────────────────────────────────────────┘
+
+  Step 1: Backend Setup
+  ─────────────────────
+    cd backend
+    python -m venv venv
+    
+    # Activate virtual environment:
+    Windows:    venv\Scripts\activate
+    Linux/Mac:  source venv/bin/activate
+    
+    pip install -r requirements.txt
+    python -c "from database import init_db; init_db()"
+    
+  Step 2: Generate Demo Data
+  ───────────────────────────
+    cd ../demo_data
+    python generate_demo_audio.py
+    
+  Step 3: Train Model
+  ────────────────────
+    cd ../backend
+    python train.py
+    
+  Step 4: Run Backend
+  ────────────────────
+    uvicorn main:app --reload
+    
+  Step 5: Run Frontend (New Terminal)
+  ────────────────────────────────────
+    cd frontend
+    npm install
+    npm run dev
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  ✅ VERIFY IT'S WORKING                                               │
+└───────────────────────────────────────────────────────────────────────┘
+
+  1. Open Browser:
+     Frontend:  http://localhost:3000
+     Backend:   http://localhost:8000
+     API Docs:  http://localhost:8000/docs
+     
+  2. Run Demo:
+     python demo_simulation.py
+     
+  3. Check Installation:
+     python verify_installation.py
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  🎯 WHAT TO DO NEXT                                                   │
+└───────────────────────────────────────────────────────────────────────┘
+
+  1. Open Dashboard:     http://localhost:3000
+  2. Upload Audio File:  Click "Upload Audio File" button
+  3. View Results:       See anomaly detection in real-time
+  4. Check Alerts:       Go to Alerts page
+  5. Run Demo:           python demo_simulation.py
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  🐛 TROUBLESHOOTING                                                   │
+└───────────────────────────────────────────────────────────────────────┘
+
+  Problem: "Python not found"
+  Solution: Install Python 3.10+ from python.org
+  
+  Problem: "Node not found"
+  Solution: Install Node.js 18+ from nodejs.org
+  
+  Problem: "Port already in use"
+  Solution: 
+    Windows: netstat -ano | findstr :8000
+             taskkill /PID <PID> /F
+    Linux:   lsof -ti:8000 | xargs kill -9
+  
+  Problem: "Module not found"
+  Solution: pip install -r requirements.txt
+  
+  Problem: Still not working?
+  Solution: Read START_HERE.md for detailed help
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  📚 DOCUMENTATION                                                     │
+└───────────────────────────────────────────────────────────────────────┘
+
+  START_HERE.md              ← Read this first!
+  INDEX.md                   ← Documentation index
+  QUICK_COMMANDS.md          ← Command reference
+  DEPLOYMENT_CHECKLIST.md    ← Production deployment
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  💡 PREREQUISITES                                                     │
+└───────────────────────────────────────────────────────────────────────┘
+
+  Required:
+    ✓ Python 3.10 or higher
+    ✓ Node.js 18 or higher
+    
+  Optional:
+    ○ Docker Desktop (for Docker option)
+    ○ Git (for version control)
+
+┌───────────────────────────────────────────────────────────────────────┐
+│  🎉 SUCCESS INDICATORS                                                │
+└───────────────────────────────────────────────────────────────────────┘
+
+  You'll know it's working when:
+    ✓ Backend returns: {"status": "healthy"}
+    ✓ Frontend shows landing page
+    ✓ Demo simulation runs without errors
+    ✓ Dashboard displays real-time data
+
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║  🛡️  Shadow Guardian - Because silence shouldn't be deadly           ║
+║                                                                       ║
+║  Need help? Check START_HERE.md or run: python verify_installation.py║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
